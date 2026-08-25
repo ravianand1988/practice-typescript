@@ -1,3 +1,4 @@
+import { TodoCollectionJson } from "./todo-collection-json.js";
 import { TodoCollection } from "./todo-collection.js";
 import { TodoItem } from "./todo-item.js";
 
@@ -9,6 +10,7 @@ let todos = [
 ];
 
 let collection = new TodoCollection("Ravi", todos);
+let collectionDB = new TodoCollectionJson("Rav", todos);
 
 class TodoTest {
   public main() {
@@ -20,11 +22,17 @@ class TodoTest {
     this.printAll();
   }
 
-  public printAll(): void {
+  public addTodo(task: string) {
+    collection.addTodo(task);
+  }
+
+  public printAll(showCompleted: boolean = false): void {
     console.log(`${collection.userName}'s Todo List`);
     console.log(this.printSummary());
     console.log("-----------------------------------------------------");
-    collection.getTodoItems(true).forEach((item) => item.printDetails());
+    collection
+      .getTodoItems(showCompleted)
+      .forEach((item) => item.printDetails());
     console.log("-----------------------------------------------------");
   }
 
@@ -40,4 +48,4 @@ class TodoTest {
   }
 }
 
-export { collection, todos, TodoTest };
+export { collection, collectionDB, todos, TodoTest };

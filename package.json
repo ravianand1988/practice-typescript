@@ -9,5 +9,9 @@
   "keywords": [],
   "author": "Ravi Kumar",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "inquirer": "^14.1.0",
+    "lowdb": "^7.0.1"
+  }
 }
