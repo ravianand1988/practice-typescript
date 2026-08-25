@@ -12,7 +12,7 @@ class TodoCollection {
    * Typescript supports generic types, which are placeholders fore types that
    * are resolved when an object is created.
    */
-  private itemMap = new Map<number, TodoItem>();
+  protected itemMap = new Map<number, TodoItem>();
 
   constructor(
     public userName: string,

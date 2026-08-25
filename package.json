@@ -11,6 +11,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "inquirer": "^14.1.0"
+    "inquirer": "^14.1.0",
+    "lowdb": "^7.0.1"
   }
 }
