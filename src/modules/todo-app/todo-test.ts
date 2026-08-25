@@ -20,11 +20,17 @@ class TodoTest {
     this.printAll();
   }
 
-  public printAll(): void {
+  public addTodo(task: string) {
+    collection.addTodo(task);
+  }
+
+  public printAll(showCompleted: boolean = false): void {
     console.log(`${collection.userName}'s Todo List`);
     console.log(this.printSummary());
     console.log("-----------------------------------------------------");
-    collection.getTodoItems(true).forEach((item) => item.printDetails());
+    collection
+      .getTodoItems(showCompleted)
+      .forEach((item) => item.printDetails());
     console.log("-----------------------------------------------------");
   }
 
