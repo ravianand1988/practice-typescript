@@ -1,0 +1,43 @@
+import { TodoCollection } from "./todo-collection.js";
+import { TodoItem } from "./todo-item.js";
+
+let todos = [
+  new TodoItem(1, "Buy Flowers"),
+  new TodoItem(2, "Get Shoes"),
+  new TodoItem(3, "Collect tickets"),
+  new TodoItem(4, "Call Amrita", true),
+];
+
+let collection = new TodoCollection("Ravi", todos);
+
+class TodoTest {
+  public main() {
+    let newId = collection.addTodo("Go for a run");
+    let todoItem = collection.getTodoById(newId) as TodoItem;
+    todoItem.printDetails();
+    this.printAll();
+    this.removeComplete();
+    this.printAll();
+  }
+
+  public printAll(): void {
+    console.log(`${collection.userName}'s Todo List`);
+    console.log(this.printSummary());
+    console.log("-----------------------------------------------------");
+    collection.getTodoItems(true).forEach((item) => item.printDetails());
+    console.log("-----------------------------------------------------");
+  }
+
+  public removeComplete() {
+    collection.removeComplete();
+  }
+
+  public printSummary(): void {
+    const itemsCount = collection.getItemCounts();
+    console.log(
+      `${collection.userName} has ${itemsCount.incomplete} out of ${itemsCount.total} to to.`,
+    );
+  }
+}
+
+export { collection, todos, TodoTest };
