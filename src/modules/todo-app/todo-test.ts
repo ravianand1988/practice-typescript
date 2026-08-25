@@ -1,3 +1,4 @@
+import { TodoCollectionJson } from "./todo-collection-json.js";
 import { TodoCollection } from "./todo-collection.js";
 import { TodoItem } from "./todo-item.js";
 
@@ -9,6 +10,7 @@ let todos = [
 ];
 
 let collection = new TodoCollection("Ravi", todos);
+let collectionDB = new TodoCollectionJson("Rav", todos);
 
 class TodoTest {
   public main() {
@@ -46,4 +48,4 @@ class TodoTest {
   }
 }
 
-export { collection, todos, TodoTest };
+export { collection, collectionDB, todos, TodoTest };

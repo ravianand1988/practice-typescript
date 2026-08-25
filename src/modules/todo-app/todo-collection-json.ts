@@ -1,5 +1,5 @@
-import { Low, LowSync } from "lowdb";
-import { JSONFile, JSONFilePreset, JSONFileSync, TextFileSync } from "lowdb/node";
+import type { LowSync } from "lowdb";
+import { JSONFileSyncPreset } from "lowdb/node";
 import { TodoCollection } from "./todo-collection.js";
 import { TodoItem } from "./todo-item.js";
 
@@ -12,43 +12,48 @@ type SchemaType = {
 };
 
 class TodoCollectionJson extends TodoCollection {
-  private defaultData = { tasks: [] };
   private database: LowSync<SchemaType>;
-  // private databaseTest: Promise<Low<SchemaType>>;
 
-  constructor() {
-    super('Ravi');
-    // this.database = await JSONFilePreset<SchemaType>("Todos.json", this.defaultData);
-    this.database = new LowSync();
+  constructor(userName: string, todoItems: TodoItem[] = []) {
+    super(userName, todoItems);
 
-    if (this.database.has("tasks").value()) {
-      let dbItems = this.database.get('tasks').value();
-      dbItems.forEach(item => {
+    const defaultData: SchemaType = { tasks: [] };
+    this.database = JSONFileSyncPreset<SchemaType>("Todos.json", defaultData);
+
+    if (this.database.data.tasks.length > 0) {
+      this.database.data.tasks.forEach((item) => {
         this.itemMap.set(item.id, new TodoItem(item.id, item.task, item.complete));
       });
     } else {
-      this.database.('tasks', this.todoItems).write();
-      this.todoItems.forEach((item) => this.itemMap.set(item.id, item));
+      this.todoItems.forEach((item) => this.itemMap.set(item.id!, item));
+      this.storeTasks();
     }
   }
 
-  public addTodo(task: string): number {
+  public override addTodo(task: string): number {
     let result = super.addTodo(task);
     this.storeTasks();
     return result;
   }
 
-  public markComplete(id: number, complete: boolean): void {
+  public override markComplete(id: number, complete: boolean): void {
     super.markComplete(id, complete);
     this.storeTasks();
   }
 
-  public removeComplete(): void {
+  public override removeComplete(): void {
     super.removeComplete();
     this.storeTasks();
   }
 
-  private storeTasks() {
-    this.database.set('tasks', [...this.itemMap.values()]).write();
+  private storeTasks(): void {
+    this.database.data.tasks = [...this.itemMap.values()].map((item) => ({
+      id: item.id!,
+      task: item.task,
+      complete: item.complete,
+    }));
+    this.database.write();
   }
 }
+
+export { TodoCollectionJson };

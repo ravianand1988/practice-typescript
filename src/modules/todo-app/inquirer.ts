@@ -1,5 +1,5 @@
 import inquirer from "inquirer";
-import { collection, TodoTest } from "./todo-test.js";
+import { collectionDB, TodoTest } from "./todo-test.js";
 
 enum Commands {
   AddTask = "Add New Task",
@@ -37,7 +37,7 @@ class AppUtil {
         type: "checkbox",
         name: "complete",
         message: "Mark tasks complete",
-        choices: collection.getTodoItems(!this.showCompleted).map((item) => {
+        choices: collectionDB.getTodoItems(!this.showCompleted).map((item) => {
           return {
             name: item.task,
             value: item.id,
@@ -47,8 +47,8 @@ class AppUtil {
       })
       .then((answers) => {
         let completedTasks = answers["complete"] as number[];
-        collection.getTodoItems(true).forEach((item) => {
-          collection.markComplete(
+        collectionDB.getTodoItems(true).forEach((item) => {
+          collectionDB.markComplete(
             item.id as number,
             completedTasks.find((id) => id === item.id) !== undefined,
           );
@@ -73,14 +73,14 @@ class AppUtil {
             this.promptAdd();
             break;
           case Commands.CompleteTask:
-            if (collection.getItemCounts().incomplete > 0) {
+            if (collectionDB.getItemCounts().incomplete > 0) {
               this.promptComplete();
             } else {
               this.promptUser();
             }
             break;
           case Commands.Purge:
-            collection.removeComplete();
+            collectionDB.removeComplete();
             this.promptUser();
             break;
           case Commands.Toggle:
