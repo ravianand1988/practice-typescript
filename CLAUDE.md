@@ -8,9 +8,10 @@ A personal learning repo for working through Adam Freeman's TypeScript book (see
 
 ## Commands
 
-There is no `node_modules` and no local TypeScript dependency — `tsc` comes from a global Volta install (currently 7.0.2), and `npm test` is still the npm-init placeholder that exits 1.
+There is no local TypeScript dependency — `tsc` comes from a global Volta install (currently 7.0.2) — and `npm test` is still the npm-init placeholder that exits 1. Runtime deps (`inquirer`, `lowdb`) are installed locally, so `npm install` is a prerequisite.
 
 ```bash
+npm install         # inquirer + lowdb
 tsc                 # compile src/ -> dist/
 tsc --watch         # recompile on change
 node dist/index.js  # run (must build first)
@@ -19,7 +20,7 @@ node dist/index.js  # run (must build first)
 ## Structure and conventions
 
 - `src/` compiles to `dist/` (gitignored); [src/index.ts](src/index.ts) is the entry point and just delegates to a module's driver class.
-- Each exercise lives under `src/modules/<topic>/`. The todo app is split into `todo-item.ts` (entity), `todo-collection.ts` (a `Map`-backed store keyed by id), and `todo-test.ts` (a hand-written demo driver that prints to the console — it is *not* a test suite; there is no test runner in the repo).
+- Each exercise lives under `src/modules/<topic>/`. The todo app is split into `todo-item.ts` (entity), `todo-collection.ts` (a `Map`-backed store keyed by id), `todo-collection-json.ts` (a subclass persisting to `Todos.json` via lowdb — it overrides only the mutating methods and re-writes the file after each `super` call), `todo-test.ts` (a hand-written demo driver that prints to the console — it is *not* a test suite; there is no test runner in the repo, and it also owns the shared `collection`/`collectionDB` instances), and `inquirer.ts` (the interactive front end: a string enum of commands, prompts that recurse back into `promptUser()` until Quit).
 - Classes use a named `class X {}` declaration with a trailing `export { X }` rather than `export class`.
 
 ## TypeScript config gotchas

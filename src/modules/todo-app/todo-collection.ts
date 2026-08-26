@@ -11,6 +11,10 @@ class TodoCollection {
   /**
    * Typescript supports generic types, which are placeholders fore types that
    * are resolved when an object is created.
+   *
+   * `protected` rather than `private` so that subclasses can reach it —
+   * {@link TodoCollectionJson} needs to read and seed the map to persist it.
+   * A `private` member is invisible even to derived classes.
    */
   protected itemMap = new Map<number, TodoItem>();
 
